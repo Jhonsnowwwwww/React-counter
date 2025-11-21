@@ -1,16 +1,33 @@
-# React + Vite
+React Counter (Vite)
+A minimal React counter app using Vite with HMR. It demonstrates state management with the useState hook.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Quick Start
+Install dependencies:
+npm install or yarn install
+Run the dev server:
+npm run dev or yarn dev
+Open http://localhost:5173
+Concept: useState
+useState lets a function component have internal state.
+Returns an array: [state, setState].
+Updating state triggers a re-render to reflect changes.
+Example:
 
-Currently, two official plugins are available:
+jsx
+import React, { useState } from 'react';
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+function Counter() {
+  const [count, setCount] = useState(0);
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(c => c - 1)}>-</button>
+      <button onClick={() => setCount(c => c + 1)}>+</button>
+    </div>
+  );
+}
+Project Structure (optional)
+src/App.jsx – Counter usage
+src/components/Counter.jsx – Reusable counter (optional)
+vite.config.js – Vite config
