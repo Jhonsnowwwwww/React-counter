@@ -1,0 +1,114 @@
+/* App.css - styles for the counter app (clean, accessible, responsive) */
+
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --danger: #ef4444;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --gap: 12px;
+  --focus-ring: 0 0 0 4px rgba(37, 99, 235, 0.16);
+}
+
+/* Box sizing reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, var(--bg), #0f172a 100%);
+  color: var(--text);
+}
+
+/* Page centering */
+.counter-root {
+  min-height: 100%; /* full viewport height */
+  display: grid;
+  place-items: center; /* centers both axes */
+  padding: 2rem;
+}
+
+.counter-card {
+  width: 340px;
+  max-width: 94%;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  display: grid;
+  gap: var(--gap);
+  align-items: center;
+}
+
+.counter-title {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  user-select: none; /* prevents accidental text selection when clicking */
+}
+
+.counter-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  min-width: 72px;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Primary (increment) */
+.btn.increment { background: var(--accent); color: var(--accent-contrast); }
+.btn.increment:hover { transform: translateY(-3px); }
+.btn.increment:active { transform: translateY(0); }
+.btn.increment:focus { outline: none; box-shadow: var(--focus-ring); }
+
+/* Destructive (decrement) */
+.btn.decrement { background: var(--danger); color: #fff; }
+.btn.decrement:hover { transform: translateY(-3px); }
+.btn.decrement:focus { outline: none; box-shadow: 0 0 0 4px rgba(239,68,68,0.12); }
+
+/* Neutral (reset / jump) */
+.btn.reset { background: #f3f4f6; color: var(--text); }
+.btn.reset:hover { transform: translateY(-2px); }
+.btn.reset:focus { outline: none; box-shadow: 0 0 0 4px rgba(99,102,241,0.08); }
+
+.btn:disabled { opacity: 0.56; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Small screens */
+@media (max-width: 380px) {
+  .counter-card { padding: 1.1rem; width: 300px; }
+  .counter-title { font-size: 44px; }
+  .btn { padding: 8px 10px; min-width: 58px; font-size: 14px; }
+}
+
+/* Helpful utility: visually-hidden for accessibility-only text */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}

@@ -1,0 +1,136 @@
+/* /src/index.css - basic styles for a counter heading and three buttons */
+
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --danger: #ef4444;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+  --gap: 12px;
+  --focus-ring: 0 0 0 4px rgba(37, 99, 235, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #eef2ff 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Centered container for the counter */
+.counter-root {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.counter-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  width: 320px;
+  max-width: 92%;
+  text-align: center;
+  display: grid;
+  gap: var(--gap);
+  align-items: center;
+}
+
+/* Heading showing the counter value */
+.counter-title {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  transition: transform 160ms ease;
+  user-select: none;
+}
+
+/* Optional smaller label under the number */
+.counter-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Button group */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* Base button styles */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  min-width: 64px;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Primary (increment) */
+.btn.increment {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.btn.increment:hover { transform: translateY(-2px); }
+.btn.increment:active { transform: translateY(0); }
+.btn.increment:focus { outline: none; box-shadow: var(--focus-ring); }
+
+/* Neutral (reset) */
+.btn.reset {
+  background: #f3f4f6;
+  color: var(--text);
+}
+.btn.reset:hover { transform: translateY(-2px); }
+.btn.reset:focus { outline: none; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12); }
+
+/* Destructive (decrement) */
+.btn.decrement {
+  background: var(--danger);
+  color: #fff;
+}
+.btn.decrement:hover { transform: translateY(-2px); }
+.btn.decrement:focus { outline: none; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12); }
+
+/* Disabled state */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Small responsive tweak */
+@media (max-width: 360px) {
+  .counter-card { padding: 20px; width: 280px; }
+  .counter-title { font-size: 44px; }
+  .btn { padding: 8px 10px; min-width: 56px; font-size: 14px; }
+}
